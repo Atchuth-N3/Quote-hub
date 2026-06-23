@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Quote Hub</title>
+  <link rel="stylesheet" href="/static/css/style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- ── SIDEBAR ── -->
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <span class="logo-icon">💬</span>
+      <span class="logo-text">QUOTE HUB</span>
+      <button class="sidebar-toggle" id="sidebarToggle" title="Toggle sidebar">☰</button>
+    </div>
+
+    <button class="btn-generate" id="btnGenerate">
+      <span class="btn-icon">✦</span> GENERATE NEW QUOTE
+    </button>
+
+    <!-- Current quote card -->
+    <div class="quote-card" id="quoteCard">
+      <p class="quote-text" id="quoteText">Click the button to get your first quote!</p>
+      <p class="quote-author" id="quoteAuthor"></p>
+    </div>
+
+    <!-- History -->
+    <div class="history-section">
+      <div class="history-header">
+        <h3 class="section-label">QUOTE HISTORY</h3>
+        <button class="btn-clear" id="btnClear" title="Clear all history">✕ Clear all</button>
+      </div>
+      <ul class="history-list" id="historyList">
+        <li class="history-empty">No quotes yet — generate one!</li>
+      </ul>
+    </div>
+  </aside>
+
+  <!-- ── MAIN CONTENT ── -->
+  <main class="main-content">
+    <header class="main-header">
+      <h1 class="page-title">Random Quote Generator</h1>
+      <p class="page-sub">Powered by ZenQuotes API · history saved to SQLite</p>
+    </header>
+
+    <!-- Flow diagram -->
+    <section class="flow-section">
+      <h2 class="section-title">How It Works</h2>
+      <div class="flow-diagram">
+
+        <div class="flow-step" data-step="1">
+          <div class="step-icon">🖱️</div>
+          <div class="step-body">
+            <span class="step-num">1</span>
+            <p class="step-label">User Request</p>
+            <p class="step-desc">You click <em>Generate New Quote</em></p>
+          </div>
+        </div>
+
+        <div class="flow-arrow">→</div>
+
+        <div class="flow-step" data-step="2">
+          <div class="step-icon">🌐</div>
+          <div class="step-body">
+            <span class="step-num">2</span>
+            <p class="step-label">External API Call</p>
+            <p class="step-desc">Flask calls <code>zenquotes.io</code></p>
+          </div>
+        </div>
+
+        <div class="flow-arrow">→</div>
+
+        <div class="flow-step" data-step="3">
+          <div class="step-icon">📦</div>
+          <div class="step-body">
+            <span class="step-num">3</span>
+            <p class="step-label">JSON Response</p>
+            <p class="step-desc">Quote &amp; author returned</p>
+          </div>
+        </div>
+
+        <div class="flow-arrow flow-break">↓</div>
+
+        <div class="flow-step" data-step="4a">
+          <div class="step-icon">🖼️</div>
+          <div class="step-body">
+            <span class="step-num">4a</span>
+            <p class="step-label">Display Quote</p>
+            <p class="step-desc">UI updates instantly</p>
+          </div>
+        </div>
+
+        <div class="flow-arrow">+</div>
+
+        <div class="flow-step" data-step="4b">
+          <div class="step-icon">💾</div>
+          <div class="step-body">
+            <span class="step-num">4b</span>
+            <p class="step-label">Save to DB</p>
+            <p class="step-desc">Written to SQLite history</p>
+          </div>
+        </div>
+
+        <div class="flow-arrow">→</div>
+
+        <div class="flow-step" data-step="5">
+          <div class="step-icon">🔄</div>
+          <div class="step-body">
+            <span class="step-num">5</span>
+            <p class="step-label">Refresh History</p>
+            <p class="step-desc">Sidebar list updates</p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Stats -->
+    <section class="stats-section">
+      <div class="stat-card">
+        <span class="stat-num" id="statTotal">0</span>
+        <span class="stat-label">Quotes Generated</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-num" id="statToday">0</span>
+        <span class="stat-label">Generated Today</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-num" id="statAuthors">0</span>
+        <span class="stat-label">Unique Authors</span>
+      </div>
+    </section>
+
+    <!-- Tech stack -->
+    <section class="tech-section">
+      <h2 class="section-title">Tech Stack</h2>
+      <div class="tech-grid">
+        <div class="tech-item"><span class="tech-badge py">PY</span> Flask</div>
+        <div class="tech-item"><span class="tech-badge db">DB</span> SQLite</div>
+        <div class="tech-item"><span class="tech-badge api">API</span> ZenQuotes</div>
+        <div class="tech-item"><span class="tech-badge js">JS</span> Vanilla JS</div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Toast -->
+  <div class="toast" id="toast"></div>
+
+  <script src="/static/js/app.js"></script>
+</body>
+</html>
